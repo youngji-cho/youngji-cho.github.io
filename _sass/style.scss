@@ -2,6 +2,14 @@ html, body {
     height: 100%;
 }
 
+html {
+    --accent: #c9986f;
+    --button: #8a4b2a;
+    --mark: rgba(201, 152, 111, 0.4);
+    background: $background-color;
+    color-scheme: light;
+}
+
 body {
         max-width: $content-width;
         font-family: $base-font-family;
@@ -20,7 +28,7 @@ body {
     }
 
     h1,h2,h3,h4,h5,h6 {
-         font-family: "Lato", "Helvetica Neue", Helvetica, sans-serif;
+         font-family: "Lato", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
          font-weight: bold;
          line-height: 1.8;
          margin: 0;
@@ -29,7 +37,7 @@ body {
 
 
 a {
-    color: $brand-color;
+    color: $link-color;
     text-decoration: none;
     &:hover{
      color: $text-color;   
@@ -41,21 +49,21 @@ a {
 p a {
     color: $text-color;
     text-decoration: none;
-    background: -webkit-linear-gradient(transparent 90%, lighten($brand-color, 10%) 10%);
-    background: -moz-linear-gradient(transparent 90%, lighten($brand-color, 10%) 10%);
-    background: linear-gradient(transparent 90%, lighten($brand-color, 10%) 10%);
+    background: -webkit-linear-gradient(transparent 90%, $brand-color 10%);
+    background: -moz-linear-gradient(transparent 90%, $brand-color 10%);
+    background: linear-gradient(transparent 90%, $brand-color 10%);
     
-    -webkit-box-shadow: inset 0 0 0 0 lighten($brand-color, 10%);
-    box-shadow: inset 0 0 0 0 lighten($brand-color, 10%);
+    -webkit-box-shadow: inset 0 0 0 0 $brand-color;
+    box-shadow: inset 0 0 0 0 $brand-color;
     
     
     -webkit-transition: box-shadow ease 1s;
 	-moz-transition: box-shadow ease 1s;
 	transition: box-shadow ease 1s;
     &:hover {
-        color: lighten($background-color, 50%);
-        -webkit-box-shadow: inset 0 -100px 0 0 lighten($brand-color, 10%);
-        box-shadow: inset 0 -100px 0 0 lighten($brand-color, 10%);
+        color: $text-color;
+        -webkit-box-shadow: inset 0 -100px 0 0 $brand-color;
+        box-shadow: inset 0 -100px 0 0 $brand-color;
 
     }
 }
@@ -72,9 +80,12 @@ img {
 pre,
 code {
     overflow: auto;
-    font-size: 0.7*$base-font-size;
+    font-family: Consolas, Menlo, "Roboto Mono", "Malgun Gothic", "Apple SD Gothic Neo", monospace;
+    font-size: 0.8*$base-font-size;
+    line-height: 1.6;
     border-radius: 3px;
     border: 1px solid $brand-color;
+    background: #ebe1c8;
     > code {
         border: none;
     }
@@ -84,6 +95,9 @@ pre {
     }
 code {
     padding: 0.1em;
+    }
+pre > code {
+    padding: 0;
     }
 blockquote {
     border-left: 2px solid $brand-color;
@@ -96,11 +110,13 @@ blockquote {
 
 
 .headline, .post-headline {
-    font-size: 4em;
+    font-size: 2.4em;
+    line-height: 1.35;
+    word-break: keep-all;
     margin-bottom: 0.5em;
     
         @include media-query($on-palm) {
-            font-size: 2em;
+            font-size: 1.8em;
         }
     }
 
@@ -108,6 +124,8 @@ blockquote {
 /* Home Button */
 .home {
     background-image: url(../images/left-arrow.svg);
+    background-color: var(--button);
+    border-radius: 50%;
     background-repeat: no-repeat;
     height: 40px;
     width: 40px;
@@ -184,10 +202,171 @@ footer {
 
 /* Footer copyrights */
 .copy {
-    color: #aaa;
+    color: $grey-color;
 }
 
 /* Horizontal Divider */
 .divider {
     margin: 1em 0;
+}
+
+/* 첫 화면 소개 */
+.intro {
+    margin: 0 0 1em;
+    word-break: keep-all;
+}
+
+/* 카테고리 메뉴와 글 목록 */
+.category-nav {
+    margin-bottom: 1.5em;
+    a {
+        display: inline-block;
+        margin-right: 1em;
+    }
+    a[aria-current] {
+        border-bottom: 2px solid $brand-color;
+    }
+    small {
+        color: $grey-color;
+    }
+}
+.post-list {
+    list-style: none;
+    margin: 0 0 2em;
+    padding: 0;
+    li {
+        margin: 0.4em 0;
+    }
+    time {
+        color: $grey-color;
+        font-size: 0.75em;
+        white-space: nowrap;
+    }
+}
+
+/* 검색창과 검색 결과 */
+.search-box {
+    display: flex;
+    gap: 0.5em;
+    max-width: 24em;
+    margin: 1em 0 2em;
+    input, button {
+        font: inherit;
+        font-size: 16px;
+        color: inherit;
+        padding: 0.3em 0.7em;
+        border: 1px solid $grey-color;
+        border-radius: 4px;
+        background: transparent;
+    }
+    input {
+        flex: 1;
+        min-width: 0;
+    }
+    button {
+        cursor: pointer;
+        white-space: nowrap;
+    }
+}
+.search-results li {
+    margin: 1em 0;
+}
+.snippet {
+    font-size: 0.8em;
+    line-height: 1.6;
+}
+mark {
+    color: inherit;
+    background: var(--mark);
+}
+
+/* 댓글 */
+.giscus {
+    margin-top: 2em;
+}
+
+/* 긴 인터넷 주소는 화면 폭에서 줄을 바꾼다 */
+article p, article li {
+    overflow-wrap: anywhere;
+}
+
+/* 그림: 비율 유지, 어두운 화면에서도 투명 PNG가 보이도록 흰 배경 */
+article img {
+    height: auto;
+    background: #fff;
+}
+
+/* 긴 수식은 이미지처럼 화면 폭에 맞춰 줄인다 */
+mjx-container > svg {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 표: 좁은 화면에서는 글자와 여백을 줄여 한 화면에 담는다 */
+article table {
+    max-width: 100%;
+    border-collapse: collapse;
+}
+article th, article td {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    padding: 0.2em 0.6em;
+    border-bottom: 1px solid rgba(130, 130, 130, 0.3);
+    @include media-query($on-palm) {
+        padding: 0.3em 0.35em;
+        font-size: 0.75em;
+        line-height: 1.5;
+    }
+}
+article td mjx-container > svg {
+    max-width: none;
+}
+
+/* 다크 모드 */
+html.dark {
+    --accent: #60c17d;
+    --button: #4fba6f;
+    --mark: rgba(96, 193, 125, 0.35);
+    background: #0f141a;
+    color-scheme: dark;
+    body {
+        color: #eceff3;
+    }
+    h1, h2, h3, h4, h5, h6, th, strong {
+        color: #fff;
+    }
+    a {
+        color: #8ee6a8;
+        &:hover {
+            color: #c4f5d2;
+        }
+    }
+    p a {
+        color: #fff;
+        &:hover {
+            color: #0f141a;
+        }
+    }
+    pre, code {
+        color: #f1f4f8;
+        background: #1c2530;
+        border-color: #3d4f61;
+    }
+    p code, li code, td code {
+        color: #ffd89a;
+    }
+    article th, article td {
+        border-bottom-color: #46525f;
+    }
+    article th {
+        background: #1c2530;
+    }
+    /* 흰 바탕 그림의 눈부심을 줄인다 */
+    article img {
+        filter: brightness(0.9);
+        border-radius: 4px;
+    }
+    .category-nav small, .post-list time, .meta, .copy {
+        color: #b9c3ce;
+    }
 }

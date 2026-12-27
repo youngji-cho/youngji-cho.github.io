@@ -10,7 +10,12 @@ comments: true
 
 <!-- Comments only for posts -->
 {% if page.path contains '_posts' %}
+    {% if site.giscus.category_id %}
+        {% include giscus.html %}
+    {% endif %}
     {% if site.disqus-shortname %}
         {% include disqus.html %}
     {% endif %}
 {% endif %}
+
+{% include search-box.html %}

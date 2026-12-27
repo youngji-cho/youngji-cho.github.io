@@ -1,0 +1,49 @@
+title: youngji's blog
+baseurl: ""
+url: https://youngji-cho.github.io
+email: cyj9058@gmail.com
+description: 에너지 산업에 종사하고 있고, 이외 잡다한 것에 관심이 많은 조영지입니다.
+lang: ko_KR
+timezone: Asia/Seoul
+
+markdown: kramdown
+highlighter: rouge
+permalink: /:year/:month/:day/:title.html
+
+# 글 상단의 categories 값은 아래 name 중 하나와 똑같이 적습니다.
+blog_categories:
+  - name: 에너지
+    slug: energy
+  - name: 전기
+    slug: electricity
+  - name: 통계
+    slug: statistics
+  - name: 금융
+    slug: finance
+  - name: 기업과 사회
+    slug: society
+  - name: 인문학
+    slug: humanities
+  - name: 서평
+    slug: review
+  - name: 일상
+    slug: life
+
+# 댓글(giscus). category_id가 비어 있으면 댓글창이 나오지 않습니다.
+giscus:
+  repo: youngji-cho/youngji-cho.github.io
+  repo_id: MDEwOlJlcG9zaXRvcnk3MTA0NTU2Mw==
+  category: Announcements
+  category_id: DIC_kwDOBDwRu84DOd7U
+
+# 댓글(Disqus)을 다시 켜려면 아래 줄의 맨 앞 #을 지웁니다.
+# disqus-shortname: youngji-cho-github-io
+
+sass:
+  style: compressed
+
+exclude:
+  - README.md
+
+plugins:
+  - jekyll-seo-tag

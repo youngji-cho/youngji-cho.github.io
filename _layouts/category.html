@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<h1 class="post-headline">{{ page.title }}</h1>
+{% include search-box.html %}
+{% assign cat_posts = site.categories[page.category_name] %}
+{% if cat_posts.size > 0 %}
+{% include post-list.html posts=cat_posts %}
+{% else %}
+<p>아직 글이 없습니다.</p>
+{% endif %}

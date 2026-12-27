@@ -1,0 +1,16 @@
+/* 댓글창을 블로그의 베이지 화면에 맞춘다. */
+@import url("https://giscus.app/themes/noborder_light.css");
+
+main {
+  --primary-default: 138, 75, 42;
+  --bg-default: 235, 225, 200;
+  --color-fg-default: #3b3228;
+  --color-fg-muted: #6b6255;
+  --color-fg-subtle: #6b6255;
+  --color-btn-text: #3b3228;
+  --color-canvas-default: #f4ecd8;
+  --color-canvas-overlay: #f4ecd8;
+  --color-border-default: #cdbf9f;
+  --color-border-muted: #cdbf9f;
+  --color-accent-fg: #8a4b2a;
+}

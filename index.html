@@ -1,10 +1,15 @@
 ---
 layout: default
 ---
-<h1 class="headline">{{site.title}}</h1>
-<div class="article-list">
-{% for post in site.posts %}
-    <h2><a href="{{post.url | prepend: site.baseurl}}">{{post.title}}</a></h2>
-    <p>{{post.excerpt | strip_html}}</p>
+<h1 class="headline">{{ site.title }}</h1>
+<p class="intro">{{ site.description }}<br><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+{% include search-box.html %}
+{% for cat in site.blog_categories %}
+{% assign cat_posts = site.categories[cat.name] %}
+{% if cat_posts.size > 0 %}
+<section>
+<h2><a href="{{ site.baseurl }}/category/{{ cat.slug }}/">{{ cat.name }}</a></h2>
+{% include post-list.html posts=cat_posts %}
+</section>
+{% endif %}
 {% endfor %}
-</div>

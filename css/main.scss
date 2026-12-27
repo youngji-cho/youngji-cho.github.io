@@ -4,7 +4,7 @@
 
 @charset "utf-8";
 
-$base-font-family: 'Work Sans', sans-serif;
+$base-font-family: 'Work Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
 $base-font-size:   20px;
 $base-font-weight: 400;
 $small-font-size:  $base-font-size * 0.875;
@@ -12,11 +12,12 @@ $base-line-height: 1.7;
 
 $spacing-unit:     30px;
 
-$text-color:       #333;
-$background-color: #fdfdfd;
-$brand-color:      #60c17d;
+$text-color:       #3b3228;
+$background-color: #f4ecd8;
+$brand-color:      var(--accent);
+$link-color:       #8a4b2a;
 
-$grey-color:       #828282;
+$grey-color:       #6b6255;
 $grey-color-light: lighten($grey-color, 40%);
 $grey-color-dark:  darken($grey-color, 25%);
 

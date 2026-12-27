@@ -1,0 +1,8 @@
+<section class="giscus" aria-label="댓글"></section>
+<script defer src="{{ site.baseurl }}/js/comments.js?v={{ site.time | date: '%s' }}"
+  data-repo="{{ site.giscus.repo }}"
+  data-repo-id="{{ site.giscus.repo_id }}"
+  data-category="{{ site.giscus.category }}"
+  data-category-id="{{ site.giscus.category_id }}"
+  data-term="{{ page.permalink | default: page.url | escape }}"
+  data-light-theme="{{ site.baseurl }}/css/giscus.css?v={{ site.time | date: '%s' }}"></script>

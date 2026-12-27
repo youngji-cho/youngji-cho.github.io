@@ -1,0 +1,13 @@
+<!-- 베이지 화면이 기본이고, 다크 모드를 고른 사람만 그 선택을 기억한다. -->
+<script>
+(function () {
+  var root = document.documentElement;
+  try { if (localStorage.getItem('dark-mode') === 'on') { root.className = 'dark'; } } catch (e) {}
+  window.theme = function () {
+    var dark = root.className !== 'dark';
+    root.className = dark ? 'dark' : '';
+    try { localStorage.setItem('dark-mode', dark ? 'on' : 'off'); } catch (e) {}
+    if (window.updateCommentTheme) { window.updateCommentTheme(); }
+  };
+})();
+</script>
