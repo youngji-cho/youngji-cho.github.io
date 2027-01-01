@@ -4,6 +4,10 @@ layout: default
 <h1 class="headline">{{ site.title }}</h1>
 <p class="intro">{{ site.description }}<br><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
 {% include search-box.html %}
+<section>
+<h2><a href="{{ site.baseurl }}/recent/">최신글</a></h2>
+{% include post-list.html posts=site.posts limit=5 %}
+</section>
 {% for cat in site.blog_categories %}
 {% assign cat_posts = site.categories[cat.name] %}
 {% if cat_posts.size > 0 %}

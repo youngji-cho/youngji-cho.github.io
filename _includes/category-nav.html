@@ -1,5 +1,6 @@
 <nav class="category-nav" aria-label="카테고리">
   <a href="{{ site.baseurl }}/"{% if page.url == '/' or page.url == '/index.html' %} aria-current="page"{% endif %}>전체</a>
+  <a href="{{ site.baseurl }}/recent/"{% if page.url == '/recent/' %} aria-current="page"{% endif %}>최신글</a>
 {% for cat in site.blog_categories %}
   {% assign cat_posts = site.categories[cat.name] %}
   <a href="{{ site.baseurl }}/category/{{ cat.slug }}/"{% if page.category_name == cat.name or page.categories contains cat.name %} aria-current="page"{% endif %}>{{ cat.name }} <small>{{ cat_posts | size }}</small></a>

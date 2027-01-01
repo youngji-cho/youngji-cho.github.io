@@ -1,0 +1,8 @@
+---
+layout: default
+title: 최신글
+permalink: /recent/
+---
+<h1 class="post-headline">{{ page.title }}</h1>
+{% include search-box.html %}
+{% include post-list.html posts=site.posts limit=30 %}
